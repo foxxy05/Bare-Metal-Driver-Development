@@ -70,7 +70,7 @@
 
 
 // ====================================================================
-// =============== BASE ADDRESS OF APB2 BUS PERIPHERALS ===============
+// ===================== GPIO PERIPHERAL REGISTERS ====================
 // ====================================================================
 
 // =============== STRUCTURES FOR PERIPHERAL REGISTERS ================
@@ -88,6 +88,15 @@ typedef struct{
 }GPIO_REG_DEF_t;
 
 
+// ============ PERIPHERAL DEFINITIONS TYPECASTED TO STRUCT =============
+#define GPIOA							((GPIO_REG_DEF_t*) GPIOA_BASE_ADDR)
+#define GPIOB							((GPIO_REG_DEF_t*) GPIOB_BASE_ADDR)
+#define GPIOC							((GPIO_REG_DEF_t*) GPIOC_BASE_ADDR)
+#define GPIOD							((GPIO_REG_DEF_t*) GPIOD_BASE_ADDR)
+#define GPIOE							((GPIO_REG_DEF_t*) GPIOE_BASE_ADDR)
+#define GPIOF							((GPIO_REG_DEF_t*) GPIOF_BASE_ADDR)
+#define GPIOG							((GPIO_REG_DEF_t*) GPIOG_BASE_ADDR)
+#define GPIOH							((GPIO_REG_DEF_t*) GPIOH_BASE_ADDR)
 
 
 
