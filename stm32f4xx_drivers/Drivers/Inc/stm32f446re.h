@@ -8,6 +8,8 @@
 #ifndef INC_STM32F446RE_H_
 #define INC_STM32F446RE_H_
 
+#include <stdint.h>
+
 
 // =============== BASE ADDRESS OF SRAM AND FLASH ===============
 #define FLASH_BASEADDR					0x08000000U
@@ -53,14 +55,40 @@
 
 // =============== BASE ADDRESS OF APB2 BUS PERIPHERALS ===============
 #define SPI1_BASE_ADDR				  	(APB2_PERIPH_BASE_ADDR + 0X3000)
+#define SPI4_BASE_ADDR					(APB2_PERIPH_BASE_ADDR + 0X3400)
 
 #define USART1_BASE_ADDR				(APB2_PERIPH_BASE_ADDR + 0X1000)
 #define USART6_BASE_ADDR				(APB2_PERIPH_BASE_ADDR + 0X1400)
 
 #define SPI1_BASE_ADDR					(APB2_PERIPH_BASE_ADDR + 0X3000)
 #define SPI4_BASE_ADDR					(APB2_PERIPH_BASE_ADDR + 0X3400)
+
 #define SYSCFG_BASE_ADDR				(APB2_PERIPH_BASE_ADDR + 0X3800)
+
 #define EXTI_BASE_ADDR					(APB2_PERIPH_BASE_ADDR + 0X3C00)
+
+
+
+// ====================================================================
+// =============== BASE ADDRESS OF APB2 BUS PERIPHERALS ===============
+// ====================================================================
+
+// =============== STRUCTURES FOR PERIPHERAL REGISTERS ================
+typedef struct{
+	volatile uint32_t MODER;			//GPIO port mode register
+	volatile uint32_t OTYPER;			//GPIO port output type register
+	volatile uint32_t OSPEEDER;			//GPIO port output speed register4
+	volatile uint32_t PUPDR;			//GPIO port pull-up/pull-down register
+	volatile uint32_t IDR;				//GPIO port input data registe
+	volatile uint32_t ODR;				//GPIO port output data register
+	volatile uint32_t BSRR;				//GPIO port bit set/reset register
+	volatile uint32_t LCKR;				//GPIO port configuration lock register
+	volatile uint32_t AFRL;				//GPIO alternate function low register
+	volatile uint32_t AFRH;				//GPIO alternate function high register
+}GPIO_REG_DEF_t;
+
+
+
 
 
 #endif /* INC_STM32F446RE_H_ */
